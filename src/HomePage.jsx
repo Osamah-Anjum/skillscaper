@@ -54,7 +54,7 @@ function Navbar() {
           transition={{ duration: 0.6, delay: 0.1 }}
           className="hidden md:flex items-center gap-8"
         >
-          {['Product', 'About', 'Pricing', 'Blog'].map((item, i) => (
+          {['Home', 'Assessment', 'Approach', 'Build Your Test', 'Prices', 'About'].map((item, i) => (
             <a key={i} href="#" className="text-white/70 hover:text-[#FFA400] transition-colors text-sm font-light">
               {item}
             </a>
