@@ -44,8 +44,8 @@ function Navbar() {
           transition={{ duration: 0.6 }}
           className="flex items-center gap-2"
         >
-          <div className="w-8 h-8 bg-gradient-to-br from-[#FFA400] to-[#ff8a00] rounded-lg" />
-          <span className="text-xl font-light text-white">Skillscaper</span>
+          <img src="/src/assests/SKSC-Favicon-512x512-Yellow.png" alt="Skillscaper" className="w-8 h-8" />
+          <span className="text-xl font-semibold text-white">SKILLSCAPER</span>
         </motion.div>
 
         <motion.div
@@ -55,7 +55,7 @@ function Navbar() {
           className="hidden md:flex items-center gap-8"
         >
           {['Home', 'Assessment', 'Approach', 'Build Your Test', 'Prices', 'About'].map((item, i) => (
-            <a key={i} href="#" className="text-white/70 hover:text-[#FFA400] transition-colors text-sm font-light">
+            <a key={i} href="#" className="text-white/70 hover:text-[#FFA400] transition-colors text-sm font-semibold">
               {item}
             </a>
           ))}
@@ -67,7 +67,7 @@ function Navbar() {
           transition={{ duration: 0.6, delay: 0.2 }}
           className="hidden md:flex items-center gap-4"
         >
-          <button className="px-6 py-2 text-[#FFA400] border border-[#FFA400]/40 rounded-lg text-sm font-light hover:bg-[#FFA400]/10">
+          <button className="px-6 py-2 text-[#FFA400] border border-[#FFA400]/40 rounded-lg text-sm font-semibold hover:bg-[#FFA400]/10">
             Sign In
           </button>
           <button className="px-6 py-2 bg-[#FFA400] text-black rounded-lg font-semibold text-sm hover:shadow-lg hover:shadow-[#FFA400]/40">
@@ -113,7 +113,7 @@ function Navbar() {
 
 function StickyCanvas({ progress }) {
   // Layer visibility controls
-  const abstractOpacity = useTransform(progress, [0, 0.12, 0.18], [1, 1, 0]);
+  const abstractOpacity = useTransform(progress, [0, 0.2, 0.4], [1, 1, 0]);
   const abstractBlur = useTransform(progress, [0, 0.18], [0, 10]);
   const abstractBlurFilter = useTransform(abstractBlur, (value) => `blur(${value}px)`);
   
@@ -365,14 +365,6 @@ function AbstractHero() {
             className="text-lg md:text-xl text-white/70 font-light max-w-3xl mx-auto mb-8 leading-relaxed"
           >
             Skillscaper helps organisations assess and develop the capabilities that matter most in their real environment. Through immersive, context-based assessments and training experiences, we reveal not just what people know, but how effectively they are likely to perform.
-          </motion.p>
-          <motion.p
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 1, delay: 1.3 }}
-            className="text-xl md:text-2xl text-[#FFA400] font-light"
-          >
-            From abstraction → to real capability
           </motion.p>
         </motion.div>
       </div>
