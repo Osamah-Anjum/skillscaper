@@ -42,7 +42,7 @@ function Navbar() {
           initial={{ opacity: 0, x: -20 }}
           animate={{ opacity: 1, x: 0 }}
           transition={{ duration: 0.6 }}
-          className="flex items-center gap-2"
+          className="flex items-center gap-2 cursor-pointer hover:opacity-80 transition-opacity"
         >
           <img src="/src/assests/SKSC-Favicon-512x512-Yellow.png" alt="Skillscaper" className="w-8 h-8" />
           <span className="text-xl font-semibold text-white">SKILLSCAPER</span>
@@ -55,8 +55,9 @@ function Navbar() {
           className="hidden md:flex items-center gap-8"
         >
           {['Home', 'Assessment', 'Approach', 'Build Your Test', 'Prices', 'About'].map((item, i) => (
-            <a key={i} href="#" className="text-white/70 hover:text-[#FFA400] transition-colors text-sm font-semibold">
+            <a key={i} href="#" className="text-white/70 hover:text-[#FFA400] transition-colors text-sm font-semibold relative group">
               {item}
+              <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-[#FFA400] group-hover:w-full transition-all duration-300" />
             </a>
           ))}
         </motion.div>
@@ -67,17 +68,19 @@ function Navbar() {
           transition={{ duration: 0.6, delay: 0.2 }}
           className="hidden md:flex items-center gap-4"
         >
-          <button className="px-6 py-2 text-[#FFA400] border border-[#FFA400]/40 rounded-lg text-sm font-semibold hover:bg-[#FFA400]/10">
+          <button className="px-6 py-2 text-[#FFA400] border border-[#FFA400]/40 rounded-lg text-sm font-semibold hover:bg-[#FFA400]/10 transition-all duration-300 active:scale-95">
             Sign In
           </button>
-          <button className="px-6 py-2 bg-[#FFA400] text-black rounded-lg font-semibold text-sm hover:shadow-lg hover:shadow-[#FFA400]/40">
+          <button className="px-6 py-2 bg-[#FFA400] text-black rounded-lg font-semibold text-sm hover:shadow-lg hover:shadow-[#FFA400]/40 transition-all duration-300 active:scale-95">
             Get Started
           </button>
         </motion.div>
 
         <motion.button
           onClick={() => setIsOpen(!isOpen)}
-          className="md:hidden text-white"
+          className="md:hidden text-white hover:text-[#FFA400] transition-colors"
+          whileHover={{ scale: 1.1 }}
+          whileTap={{ scale: 0.95 }}
         >
           <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />
@@ -375,7 +378,7 @@ function AbstractHero() {
         transition={{ duration: 2.5, repeat: Infinity }}
         className="absolute bottom-16 left-1/2 -translate-x-1/2 z-20"
       >
-        <div className="w-7 h-12 border-2 border-[#FFA400]/40 rounded-full flex items-start justify-center p-2.5 backdrop-blur-sm">
+        <div className="w-7 h-12 border-2 border-[#FFA400]/60 rounded-full flex items-start justify-center p-2.5 backdrop-blur-sm hover:border-[#FFA400] transition-colors cursor-pointer">
           <motion.div
             animate={{ y: [0, 14, 0] }}
             transition={{ duration: 2.5, repeat: Infinity }}
@@ -864,7 +867,7 @@ function ImmersionLayer() {
               <motion.button
                 whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.95 }}
-                className="mt-3 px-6 py-2 bg-gradient-to-r from-[#FFA400] to-[#ff8a00] text-black rounded-lg font-semibold text-sm hover:shadow-2xl hover:shadow-[#FFA400]/40 transition-all duration-300"
+                className="mt-3 px-6 py-2 bg-gradient-to-r from-[#FFA400] to-[#ff8a00] text-black rounded-lg font-semibold text-sm hover:shadow-2xl hover:shadow-[#FFA400]/40 transition-all duration-300 active:scale-95"
               >
                 Watch Demo
               </motion.button>
@@ -909,7 +912,7 @@ function ContentSections() {
               <motion.button
                 whileHover={{ scale: 1.02 }}
                 whileTap={{ scale: 0.98 }}
-                className="px-10 py-5 bg-[#FFA400] text-black rounded-xl font-semibold text-lg hover:shadow-2xl hover:shadow-[#FFA400]/30 transition-all duration-300"
+                className="px-10 py-5 bg-[#FFA400] text-black rounded-xl font-semibold text-lg hover:shadow-2xl hover:shadow-[#FFA400]/30 transition-all duration-300 active:scale-95"
               >
                 Explore Assessments
               </motion.button>
@@ -1030,7 +1033,7 @@ function ContentSections() {
           <motion.button
             whileHover={{ scale: 1.05 }}
             whileTap={{ scale: 0.95 }}
-            className="px-12 py-6 bg-[#FFA400] text-black rounded-xl font-semibold text-lg hover:shadow-2xl hover:shadow-[#FFA400]/40 transition-all duration-300"
+            className="px-12 py-6 bg-[#FFA400] text-black rounded-xl font-semibold text-lg hover:shadow-2xl hover:shadow-[#FFA400]/40 transition-all duration-300 active:scale-95"
           >
             Get Started
           </motion.button>
